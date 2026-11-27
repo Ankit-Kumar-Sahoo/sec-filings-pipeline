@@ -1,0 +1,24 @@
+# secrets
+.env
+*.csv.key
+*accessKeys*.csv
+
+# reports with personal info
+docs/*.pdf
+docs/*.docx
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# dbt
+dbt/sec_pipeline/target/
+dbt/sec_pipeline/dbt_packages/
+dbt/sec_pipeline/logs/
+
+# lambda build zips
+*.zip
+
+# mac
+.DS_Store

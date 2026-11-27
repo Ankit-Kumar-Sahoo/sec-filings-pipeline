@@ -1,0 +1,7 @@
+{
+  "Comment": "SEC filings pipeline",
+  "StartAt": "Placeholder",
+  "States": {
+    "Placeholder": { "Type": "Pass", "End": true }
+  }
+}

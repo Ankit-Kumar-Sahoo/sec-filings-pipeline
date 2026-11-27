@@ -1,0 +1,12 @@
+version: 0.2
+phases:
+  install:
+    commands:
+      - pip install dbt-core
+  build:
+    commands:
+      - cd dbt/sec_pipeline
+      - dbt deps
+      - dbt seed
+      - dbt run
+      - dbt test
