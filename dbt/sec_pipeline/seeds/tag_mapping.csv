@@ -1,1 +1,28 @@
-xbrl_tag,standard_metric
+tag,standard_item,statement,balance_type,priority
+Revenues,Revenue,IS,duration,1
+RevenueFromContractWithCustomerExcludingAssessedTax,Revenue,IS,duration,2
+RevenueFromContractWithCustomerIncludingAssessedTax,Revenue,IS,duration,3
+SalesRevenueNet,Revenue,IS,duration,4
+CostOfRevenue,Cost of Revenue,IS,duration,1
+CostOfGoodsAndServicesSold,Cost of Revenue,IS,duration,2
+GrossProfit,Gross Profit,IS,duration,1
+ResearchAndDevelopmentExpense,Research and Development,IS,duration,1
+OperatingIncomeLoss,Operating Income,IS,duration,1
+NetIncomeLoss,Net Income,IS,duration,1
+ProfitLoss,Net Income,IS,duration,2
+Assets,Total Assets,BS,instant,1
+AssetsCurrent,Current Assets,BS,instant,1
+CashAndCashEquivalentsAtCarryingValue,Cash and Equivalents,BS,instant,1
+AccountsReceivableNetCurrent,Accounts Receivable,BS,instant,1
+ReceivablesNetCurrent,Accounts Receivable,BS,instant,2
+InventoryNet,Inventory,BS,instant,1
+Liabilities,Total Liabilities,BS,instant,1
+LiabilitiesCurrent,Current Liabilities,BS,instant,1
+LongTermDebtNoncurrent,Long-Term Debt,BS,instant,1
+LongTermDebt,Long-Term Debt,BS,instant,2
+DebtCurrent,Current Debt,BS,instant,1
+LongTermDebtCurrent,Current Debt,BS,instant,2
+StockholdersEquity,Stockholders Equity,BS,instant,1
+StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,Stockholders Equity,BS,instant,2
+NetCashProvidedByUsedInOperatingActivities,Operating Cash Flow,CF,duration,1
+PaymentsToAcquirePropertyPlantAndEquipment,Capital Expenditures,CF,duration,1

@@ -1,19 +1,24 @@
-name: 'sec_pipeline'
-version: '1.0.0'
+name: sec_pipeline
+version: "1.0.0"
 config-version: 2
-
-profile: 'sec_pipeline'
+profile: sec_pipeline
 
 model-paths: ["models"]
 seed-paths: ["seeds"]
-test-paths: ["tests"]
 macro-paths: ["macros"]
 target-path: "target"
 clean-targets: ["target", "dbt_packages"]
 
 models:
   sec_pipeline:
+    +materialized: table
+    +format: parquet
+    +write_compression: snappy
     staging:
-      +materialized: view
+      +schema: sec_staging
     marts:
-      +materialized: table
+      +schema: sec_marts
+
+seeds:
+  sec_pipeline:
+    +schema: sec_staging

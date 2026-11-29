@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_companies
+    description: One row per in-scope S&P 500 company
+    columns:
+      - name: cik
+        data_tests: [unique, not_null]
+
+  - name: stg_filings
+    description: 10-K and 10-Q filings (with amendments) of the in-scope companies
+    columns:
+      - name: adsh
+        data_tests: [unique, not_null]
+      - name: filed_date
+        data_tests: [not_null]
+
+  - name: stg_financial_values
+    description: Mapped USD line-item values, company-wide totals only
+
+  - name: stg_financial_facts
+    description: One value per company, period end, period length and line item
+    columns:
+      - name: fact_id
+        data_tests: [unique, not_null]
+      - name: value
+        data_tests: [not_null]

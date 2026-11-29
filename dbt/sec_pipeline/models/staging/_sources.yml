@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: sec_raw
+    description: Raw SEC data registered by the Glue crawler (Phase 3)
+    database: awsdatacatalog
+    schema: sec_raw
+    tables:
+      - name: sub
+        description: One row per filing (Financial Statement Data Sets)
+      - name: num
+        description: One row per reported numeric value
+      - name: tag
+        description: XBRL tag definitions
+      - name: pre
+        description: Statement layout of each filing
+      - name: submissions_company
+        description: Company profiles flattened from the EDGAR submissions API
+      - name: submissions_filings
+        description: Filing history flattened from the EDGAR submissions API

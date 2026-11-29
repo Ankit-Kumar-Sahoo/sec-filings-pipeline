@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: dim_company
+    columns:
+      - name: company_key
+        data_tests: [unique, not_null]
+      - name: cik
+        data_tests: [unique, not_null]
+
+  - name: dim_line_item
+    columns:
+      - name: line_item_key
+        data_tests: [unique, not_null]
+
+  - name: dim_period
+    columns:
+      - name: period_key
+        data_tests: [unique, not_null]
+
+  - name: dim_date
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+
+  - name: dim_form_type
+    columns:
+      - name: form_type_key
+        data_tests: [unique, not_null]
+
+  - name: fact_financials
+    description: One value per company, fiscal period and line item
+    columns:
+      - name: fact_key
+        data_tests: [unique, not_null]
+      - name: company_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_company'), field: company_key}
+      - name: period_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_period'), field: period_key}
+      - name: line_item_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_line_item'), field: line_item_key}
+      - name: filed_date_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_key}
+
+  - name: fact_filing
+    description: One row per 10-K / 10-Q filing
+    columns:
+      - name: adsh
+        data_tests: [unique, not_null]
+      - name: days_to_file
+        data_tests: [not_null]
+      - name: company_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_company'), field: company_key}
+      - name: filed_date_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_key}
