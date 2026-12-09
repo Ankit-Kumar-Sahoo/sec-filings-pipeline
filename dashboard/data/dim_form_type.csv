@@ -1,0 +1,5 @@
+"form_type_key","form","report_type","is_amendment"
+"1","10-K","Annual report","false"
+"2","10-K/A","Annual report","true"
+"3","10-Q","Quarterly report","false"
+"4","10-Q/A","Quarterly report","true"
