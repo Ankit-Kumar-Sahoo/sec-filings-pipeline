@@ -21,4 +21,5 @@ dbt/sec_pipeline/logs/
 *.zip
 
 # mac
-.DS_Storedashboard/data/
+.DS_Store
+dashboard/data/
